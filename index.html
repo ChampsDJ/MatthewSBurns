@@ -2,252 +2,306 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Matthew Burns | Custom Website Design for Local Businesses — Pittsburgh, PA</title>
-<meta name="description" content="Custom-built, fully responsive websites for local businesses. Design, development, and ongoing hosting from Matthew Burns, a web developer based in Pittsburgh, PA.">
-<meta name="robots" content="index, follow">
-<meta name="author" content="Matthew Burns">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pittsburgh Web Design for Small Businesses | Matthew Burns</title>
+<meta name="description" content="Custom websites for Pittsburgh small businesses, designed, built and hosted by one local developer. Public pricing from $900. Get a free quote.">
 <link rel="canonical" href="https://matthewsburns.com/">
-<meta name="theme-color" content="#C8A700">
-
-<!-- Open Graph / Facebook / Discord / LinkedIn -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://matthewsburns.com/">
-<meta property="og:site_name" content="matthewsburns.com">
-<meta property="og:title" content="Matthew Burns | Custom Website Design for Local Businesses">
-<meta property="og:description" content="Custom-built, fully responsive websites for local businesses. Design, development, and ongoing hosting; no page-builder templates.">
+<meta property="og:site_name" content="Matthew Burns Web Design">
+<meta property="og:title" content="Pittsburgh Web Design for Small Businesses | Matthew Burns">
+<meta property="og:description" content="Custom websites for Pittsburgh small businesses, designed, built and hosted by one local developer. Public pricing from $900. Get a free quote.">
 <meta property="og:image" content="https://matthewsburns.com/media/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Matthew Burns — Web Developer, Pittsburgh PA">
-<meta property="og:locale" content="en_US">
-
-<!-- Twitter / X -->
+<meta property="og:image:alt" content="Custom websites for Pittsburgh small businesses, by Matthew Burns">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Matthew Burns | Custom Website Design for Local Businesses">
-<meta name="twitter:description" content="Custom-built, fully responsive websites for local businesses. Design, development, and ongoing hosting; no page-builder templates.">
-<meta name="twitter:image" content="https://matthewsburns.com/media/og-image.png">
-
-<!-- Icons -->
-<link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="media/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="media/apple-touch-icon.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-
-<!-- Structured data for Google -->
+<meta name="theme-color" content="#14130F">
+<link rel="icon" type="image/svg+xml" href="/media/mark.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="/media/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/media/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/media/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Matthew Burns — Web Developer",
-  "url": "https://matthewsburns.com/",
-  "image": "https://matthewsburns.com/media/og-image.png",
-  "email": "webdev@champsentertainment.com",
-  "areaServed": {
-    "@type": "City",
-    "name": "Pittsburgh, PA"
-  },
-  "priceRange": "$900 - $5500+",
-  "sameAs": [
-    "https://champsdj.com",
-    "https://champsentertainment.com"
-  ],
-  "makesOffer": [
-    { "@type": "Offer", "name": "Starter website package" },
-    { "@type": "Offer", "name": "Standard website package" },
-    { "@type": "Offer", "name": "Professional website package" },
-    { "@type": "Offer", "name": "Partner website package with ongoing hosting" }
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://matthewsburns.com/#business",
+      "name": "Matthew Burns Web Design",
+      "url": "https://matthewsburns.com/",
+      "image": "https://matthewsburns.com/media/og-image.png",
+      "description": "Custom website design, development and hosting for small businesses in Pittsburgh, PA.",
+      "telephone": "+1-412-219-3134",
+      "email": "webdev@champsentertainment.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pittsburgh",
+        "addressRegion": "PA",
+        "addressCountry": "US"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Pittsburgh",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Pennsylvania"
+        }
+      },
+      "priceRange": "$900-$5,500",
+      "founder": {
+        "@id": "https://matthewsburns.com/about/#matthew"
+      },
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "name": "Starter website",
+          "url": "https://matthewsburns.com/pricing/",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 900,
+            "maxPrice": 1300,
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Standard website",
+          "url": "https://matthewsburns.com/pricing/",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 2000,
+            "maxPrice": 2800,
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Professional website",
+          "url": "https://matthewsburns.com/pricing/",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 3800,
+            "maxPrice": 5500,
+            "priceCurrency": "USD"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://matthewsburns.com/about/#matthew",
+      "name": "Matthew Burns",
+      "jobTitle": "Web designer and developer",
+      "url": "https://matthewsburns.com/about/",
+      "image": "https://matthewsburns.com/media/matthew-burns-512.webp",
+      "worksFor": {
+        "@id": "https://matthewsburns.com/#business"
+      },
+      "sameAs": [
+        "https://champsdj.com",
+        "https://github.com/ChampsDJ"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://matthewsburns.com/#website",
+      "name": "Matthew Burns Web Design",
+      "url": "https://matthewsburns.com/"
+    }
   ]
 }
 </script>
-
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="/"><img src="/media/mark.svg" width="50" height="50" alt=""><span>Matthew Burns<small>Web Design &amp; Development</small></span></a>
+      <nav class="links" aria-label="Main">
+        <a href="/work/">Work</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/website-care-hosting/">Hosting</a>
+        <a href="/about/">About</a>
+      </nav>
+      <a class="btn gold small" href="/#contact">Get a Quote</a>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile">
+        <a href="/work/">Work</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/website-care-hosting/">Hosting</a>
+        <a href="/about/">About</a>
+        <a class="btn gold" href="/#contact">Get a Quote</a>
+        </nav>
+      </details>
+    </div>
+  </header>
 
-  <nav class="top">
-    <div class="logo">matthew<span>s</span>burns.com</div>
-	<!--
-    <a class="cta" href="#contact">start a project</a>
-	-->
-  </nav>
-
-  <div class="wrap">
-    <header class="hero">
-      <div class="tag">web developer — pittsburgh, pa</div>
-      <h1>websites for businesses that don't want to look like everyone else's</h1>
-      <p class="lead">I design, build, and host custom sites; no page-builder templates, no cookie-cutter layouts.</br>Just a site that actually looks like yours.</p>
-	  <div class="hero-actions">
-		<a class="btn-ghost" href="#work">my work</a>
-        <a class="btn-primary" href="#pricing">my pricing</a>
-		<a class="btn-ghost" href="#process">how it works</a>
-		<a class="btn-primary" href="#contact">let's get started</a>
+  <main id="main">
+    <div class="hero-band"><div class="wrap hero">
+      <div>
+        <h1>Custom Websites for Pittsburgh Small Businesses</h1>
+        <p class="lead">For businesses that don't want to look like everyone else's. I design it, build it and host it, and you deal with one person the whole way.</p>
+        <div class="actions"><a class="btn" href="#contact">Get a Free Quote</a><a class="btn ghost" href="#work">See My Work</a></div>
       </div>
-    </header>
+      <div class="shots">
+        <img class="shot" src="/media/work/champs-entertainment-640.webp" srcset="/media/work/champs-entertainment-640.webp 640w, /media/work/champs-entertainment-1200.webp 1200w" sizes="(max-width: 800px) 90vw, 520px" width="1200" height="750" alt="Champs Entertainment website home page">
+        <img class="shot" src="/media/work/champs-planner-640.webp" srcset="/media/work/champs-planner-640.webp 640w, /media/work/champs-planner-1200.webp 1200w" sizes="(max-width: 800px) 55vw, 320px" width="1200" height="750" alt="Champs Planner web app showing a wedding timetable">
+      </div>
+    </div></div>
 
     <section id="work">
-      <div class="label">selected work</div>
-      <h2>4 recent sites, 4 different purposes</h2>
-      <div class="work-grid">
-        <a class="work-card" href="https://champsdj.com" target="_blank" rel="noopener">
-          <div class="work-domain">champsdj.com</div>
-          <div class="work-kind">personal brand · one-pager</div>
-          <p class="work-desc">single scrolling page for a DJ/producer with sections; video hero, release catalog, mix archive, and booking links, all built to load fast and feel alive.</p>
-        </a>
-        <a class="work-card" href="https://champsentertainment.com" target="_blank" rel="noopener">
-          <div class="work-domain">champsentertainment.com</div>
-          <div class="work-kind">event business · multi-page site</div>
-          <p class="work-desc">full business website for a live-event company with several pages, contact form, embedded videos, music, and images; services, reviews, media, and a booking form wired to email notifications.</p>
-        </a>
-		<a class="work-card" href="https://edcdiscordmusicnight.live" target="_blank" rel="noopener">
-          <div class="work-domain">edcdiscordmusicnight.live</div>
-          <div class="work-kind">blog · link hosting site</div>
-          <p class="work-desc">blog with posts for each episode of an online streaming series that links to performers music pages and video-on-demand of their set on the show.</p>
-        </a>
-		<a class="work-card" href="https://matthewsburns.com" target="_blank" rel="noopener">
-          <div class="work-domain">matthewsburns.com</div>
-          <div class="work-kind">online portfolio · one-pager</div>
-          <p class="work-desc">single scrolling page for a website developer. the very site you are on right now. a full price guide and online portfolio.</p>
-        </a>
+      <div class="wrap">
+        <h2>I Build the Tools My Own Business Runs On</h2>
+        <p class="intro">I own a Pittsburgh event company. When it needed a website, a client portal and video software, I built them. These are real, working projects, not mock-ups.</p>
+                  <article class="proj wide">
+            <a class="pic c-champs" href="/work/champs-entertainment/" tabindex="-1" aria-hidden="true"><img class="" src="/media/work/champs-entertainment-640.webp" srcset="/media/work/champs-entertainment-640.webp 640w, /media/work/champs-entertainment-1200.webp 1200w" sizes="(max-width: 820px) 88vw, 640px" width="1200" height="750" alt="" loading="lazy"></a>
+            <div class="body">
+              <h3>Champs Entertainment</h3>
+              <p class="kind">Business Website</p>
+              <p>The site that books my own wedding and event DJ company: service pages, reviews, a blog and an inquiry form.</p>
+              <p><a class="more" href="/work/champs-entertainment/">Read the Champs Entertainment Case Study</a></p>
+            </div>
+          </article>
+        <div class="grid two">
+          <article class="proj">
+            <a class="pic c-planner" href="/work/champs-planner/" tabindex="-1" aria-hidden="true"><img class="" src="/media/work/champs-planner-640.webp" srcset="/media/work/champs-planner-640.webp 640w, /media/work/champs-planner-1200.webp 1200w" sizes="(max-width: 820px) 88vw, 640px" width="1200" height="750" alt="" loading="lazy"></a>
+            <div class="body">
+              <h3>Champs Planner</h3>
+              <p class="kind">Web App</p>
+              <p>Couples plan their wedding timeline and music online, and their DJ gets a finished timetable.</p>
+              <p><a class="more" href="/work/champs-planner/">Read the Champs Planner Case Study</a></p>
+            </div>
+          </article>
+          <article class="proj">
+            <a class="pic c-kandi" href="/work/kandicut/" tabindex="-1" aria-hidden="true"><img class="" src="/media/work/kandicut-640.webp" srcset="/media/work/kandicut-640.webp 640w, /media/work/kandicut-1200.webp 1200w" sizes="(max-width: 820px) 88vw, 640px" width="1200" height="750" alt="" loading="lazy"></a>
+            <div class="body">
+              <h3>KandiCUT</h3>
+              <p class="kind">Desktop App</p>
+              <p>A free app for Windows, Mac and Linux that records live streams and cuts them into one video per artist.</p>
+              <p><a class="more" href="/work/kandicut/">Read the KandiCUT Case Study</a></p>
+            </div>
+          </article>
+        </div>
+        <div class="actions"><a class="btn ghost" href="/work/">See More Projects</a></div>
       </div>
     </section>
 
-    <section id="pricing">
-      <div class="label">pricing</div>
-      <h2>pick a tier, we'll fine-tune it later</h2>
-
-      <div class="tier-list">
-        <div class="tier-row">
-          <div class="tier-name">Starter <span class="for">A single, well-crafted page</span></div>
-          <div class="tier-price">$900 – $1,300<span class="unit">one-time</span></div>
-          <ul class="tier-features">
-            <li>Custom one-page design</li>
-            <li>Up to 5 sections</li>
-            <li>Mobile-responsive</li>
-            <li>Contact form or click-to-call</li>
-            <li>Basic on-page SEO</li>
-            <li>1 round of revisions</li>
-          </ul>
-        </div>
-
-        <div class="tier-row">
-          <div class="tier-name">Standard <span class="for">A proper multi-page business site</span></div>
-          <div class="tier-price">$2,000 – $2,800<span class="unit">one-time</span></div>
-          <ul class="tier-features">
-            <li>4–6 pages</li>
-            <li>Photo gallery / showcase</li>
-            <li>Quote-request form w/ email alerts</li>
-            <li>Google Maps service-area embed</li>
-            <li>Testimonials section</li>
-            <li>2 rounds of revisions</li>
-          </ul>
-        </div>
-
-        <div class="tier-row featured">
-          <div class="tier-name">Professional <span class="for">Fully custom, built to convert</span></div>
-          <div class="tier-price">$3,800 – $5,500<span class="unit">one-time</span></div>
-          <ul class="tier-features">
-            <li>Fully custom visual design</li>
-            <li>Booking/estimate flow → email or CRM</li>
-            <li>Google Business Profile + reviews widget</li>
-            <li>Analytics setup (GA4 / Search Console)</li>
-            <li>Local SEO structure</li>
-            <li>3 rounds of revisions</li>
-          </ul>
-        </div>
-
-        <div class="tier-row">
-          <div class="tier-name">Partner <span class="for">Build, plus ongoing care</span></div>
-          <div class="tier-price">Professional + $125–250<span class="unit">per month</span></div>
-          <ul class="tier-features">
-            <li>Everything in Professional</li>
-            <li>Monthly content/photo updates</li>
-            <li>Uptime &amp; security monitoring</li>
-            <li>Seasonal promo updates</li>
-            <li>Priority turnaround on changes</li>
-            <li>Hosting &amp; domain management included</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="addons">
-        <div class="addon">
-          <div class="addon-head">
-            <h3>Hosting &amp; Domain Management</h3>
-            <div class="addon-price">$35–60/mo</div>
-          </div>
-          <p>Included by default at every tier: domain, DNS, SSL, backups, and uptime monitoring. Can be paid yearly at a discount.</br>The first month's hosting and domain management fee is included for all new websites. You will not owe monthly for this until month 2 begins, which is one month after launch day.</p>
-        </div>
-        <div class="addon">
-          <div class="addon-head">
-            <h3>Rush Timeline</h3>
-            <div class="addon-price">+30–50%</div>
-          </div>
-          <p>Very simple rush timeline fees that are percentage-based compensation rates. I will drop all other projects on my plate to focus on yours alone.</br>Need it in under 2 weeks? +30%</br>Under 1 week? +50%</br> Fee is applied on top of the tier price; revisions still follow the normal round count.</p>
-        </div>
-      </div>
-
-      <div class="notes" style="margin-top:40px;">
+    <section class="river">
+      <div class="wrap about">
+        <img class="portrait" src="/media/matthew-burns-512.webp" width="512" height="512" alt="Matthew Burns, Pittsburgh web designer" loading="lazy">
         <div>
-          <h4>PAYMENT TERMS</h4>
-          <ul>
-            <li>50% tier price to start; remaining 50% at launch</li>
-            <li>100% rush surcharge due with deposit</li>
-            <li>Extra pages/features quoted separately</li>
-          </ul>
+          <h2>Hi, I'm Matt</h2>
+          <p>I've been building websites since high school. I work in IT and run a small business on the side, so I know a website has to do more than look nice. It has to show up in searches, explain what you do and get people to call. You'll talk to me, not an account manager, from the first call through every update after launch.</p>
+          <p><a href="/about/">More about me</a></p>
         </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="mist">
+      <div class="wrap">
+        <h2>Prices You Can See Before You Call</h2>
+        <p class="intro">Every site is custom built and works on phones. Pick the closest fit, and we'll adjust it together.</p>
+        <div class="grid">
+          <div class="panel"><h3>Starter</h3><p class="price">$900–$1,300</p><p>One well-made page with everything a customer needs.</p></div>
+          <div class="panel"><h3>Standard</h3><p class="price">$2,000–$2,800</p><p>Four to six pages, with a gallery and a quote-request form.</p></div>
+          <div class="panel pick"><h3>Professional</h3><p class="price">$3,800–$5,500</p><p>Individually designed pages, booking and local search setup.</p></div>
+        </div>
+        <div class="actions"><a class="btn ghost" href="/pricing/">Compare What's Included</a></div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <h2>Three Steps, No Surprises</h2>
+        <ol class="steps">
+          <li><h3>Talk It Through</h3><p>A short call, text or email about what your business needs the site to do. Then you get a written quote.</p></li>
+          <li><h3>Design and Build</h3><p>You see drafts along the way, and revisions are built into every price.</p></li>
+          <li><h3>Launch and Look After It</h3><p>Your site goes live on your own domain. I handle hosting, or hand everything over if you'd rather.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="faq" class="mist">
+      <div class="wrap">
+        <h2>Common Questions</h2>
+        <details><summary>How Long Does a Website Take?</summary><p>Usually 2–3 weeks for a one-page site, 4–6 weeks for a multi-page site and 6–8 weeks for a Professional build. It mostly depends on how quickly I get your text and photos.</p></details>
+        <details><summary>Do I Own the Website?</summary><p>Yes. Once the final payment is made, the site and its content are yours, and your domain is registered in your name.</p></details>
+        <details><summary>What Do I Pay After Launch?</summary><p>Hosting and care costs $35–$60 a month, depending on the size of the site, and your first month is included. See the <a href="/website-care-hosting/">hosting terms</a>.</p></details>
+        <details><summary>Will My Site Show Up on Google?</summary><p>Every site is built so Google can read it. Nobody can honestly promise a ranking, but clear pages, a complete Google Business Profile and real reviews give you the best chance.</p></details>
+        <details><summary>Can You Redo My Current Site?</summary><p>Yes. I can keep the content that works and redirect your old page addresses, so existing links still lead somewhere.</p></details>
+      </div>
+    </section>
+
+    <section id="contact" class="goldbg">
+      <div class="wrap contact">
         <div>
-          <h4>NOT INCLUDED</h4>
-          <ul>
-            <li>Copywriting beyond light editing</li>
-            <li>Stock photo licensing, if needed</li>
-            <li>Domain/hosting provider costs (billed at cost)</li>
-          </ul>
+          <h2>Tell Me About Your Project</h2>
+          <p>A few lines are plenty. I'll reply with questions or a quote, and there's no obligation.</p>
+          <p>Rather talk? Call or text:</p>
+          <p class="big"><a href="tel:+14122193134">412-219-3134</a></p>
+          <p><a href="mailto:webdev@champsentertainment.com">webdev@champsentertainment.com</a></p>
         </div>
+        <form action="https://api.web3forms.com/submit" method="POST">
+          <!-- Web3Forms access keys are public by design: this one only sends to the inbox it was created for. -->
+          <input type="hidden" name="access_key" value="e4de4e9e-3a93-459b-b4fa-9e4bb80fd93c">
+          <input type="hidden" name="subject" value="New website inquiry from matthewsburns.com">
+          <input type="hidden" name="from_name" value="matthewsburns.com">
+          <input type="hidden" name="redirect" value="https://matthewsburns.com/thanks/">
+          <input class="trap" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
+          <div><label for="name">Your Name</label><input id="name" type="text" name="name" autocomplete="name" required></div>
+          <div><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" required></div>
+          <div><label for="phone">Phone <span>(Optional)</span></label><input id="phone" type="tel" name="phone" autocomplete="tel"></div>
+          <div><label for="business">Business Name</label><input id="business" type="text" name="business" autocomplete="organization" required></div>
+          <div><label for="site">Current Website <span>(Optional)</span></label><input id="site" type="text" name="current_website" inputmode="url"></div>
+          <div><label for="budget">Budget</label><select id="budget" name="budget"><option>Not sure yet</option><option>$900–$1,300</option><option>$2,000–$2,800</option><option>$3,800–$5,500</option><option>More than $5,500</option></select></div>
+          <div class="full"><label for="launch">When Do You Want to Launch? <span>(Optional)</span></label><input id="launch" type="text" name="launch_date"></div>
+          <div class="full"><label for="message">What Should the Website Do for You?</label><textarea id="message" name="message" required></textarea></div>
+          <div class="full"><button class="btn" type="submit">Send My Request</button><p class="fine">I only use your details to reply to you.</p></div>
+        </form>
       </div>
     </section>
-	
-	<section id="process">
-      <div class="label">how it works</div>
-      <h2>3 steps, no surprises</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div>
-            <h3>intro & scope</h3>
-            <p>A short conversation over the phone, through email/text, or a meeting about what your business needs the site to actually do. Looks are important, but your website should work for you and your business.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div>
-            <h3>design &amp; build</h3>
-            <p>You'll see drafts along the way. Revisions are built into every tier.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div>
-            <h3>launch &amp; host</h3>
-            <p>Site goes live on the domain you pick from available URLs. I handle hosting and keep it running unless you'd rather manage that yourself.</p>
-          </div>
-        </div>
+  </main>
+
+  <footer class="foot">
+    <div class="skyline"></div>
+    <div class="wrap cols">
+      <div>
+        <a class="logo" href="/"><img src="/media/mark.svg" width="50" height="50" alt=""><span>Matthew Burns<small>Web Design &amp; Development</small></span></a>
+        <p>Custom websites and web apps for small businesses in Pittsburgh and beyond.</p>
       </div>
-    </section>
-
-    <section id="contact" class="contact">
-      <div class="label">get in touch</div>
-      <h2>tell me about your project</h2>
-      <p>Email works best. Please include what kind of business you're building for and roughly when you're hoping to launch.</p>
-      <a class="btn-primary" href="mailto:webdev@champsentertainment.com">webdev@champsentertainment.com</a>
-    </section>
-  </div>
-
-  <footer>&copy; 2026 Matthew Burns</br>Based in Pittsburgh, PA</footer>
-
+      <nav aria-label="Pages">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/pricing/">Pricing</a></li>
+          <li><a href="/website-care-hosting/">Hosting &amp; Care</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Services and projects">
+        <h2>See What I Do</h2>
+        <ul>
+          <li><a href="/pittsburgh-web-design/">Pittsburgh Web Design</a></li>
+          <li><a href="/work/champs-entertainment/">Business Websites</a></li>
+          <li><a href="/work/champs-planner/">Client Portals</a></li>
+          <li><a href="/work/kandicut/">Desktop Apps</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Start a Project</h2>
+        <ul>
+          <li><a class="phone" href="tel:+14122193134">412-219-3134</a></li>
+          <li><a class="mail" href="mailto:webdev@champsentertainment.com">webdev@champsentertainment.com</a></li>
+        </ul>
+        <a class="btn gold small" href="/#contact">Get a Free Quote</a>
+      </div>
+    </div>
+    <div class="legal"><div class="wrap"><span>&copy; 2026 Matthew Burns</span><span>Designed and built in Pittsburgh, PA</span></div></div>
+  </footer>
 </body>
 </html>

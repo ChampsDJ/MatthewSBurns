@@ -2,37 +2,59 @@
 
 Source for [matthewsburns.com](https://matthewsburns.com) — the portfolio and pricing site for Matthew Burns, a web developer based in Pittsburgh, PA, building custom websites for local businesses.
 
-A single-page static site: no build step, no framework, no dependencies to install.
+A static site: no build step, no framework and no JavaScript. Node is only needed to run the tests.
 
 ## Contents
 
 ```
 .
-├── index.html          # the site (hero, work, pricing, process, contact)
-├── 404.html            # custom not-found page
-├── styles.css           # all styling
-├── media/               # favicons, apple touch icon, Open Graph image
-├── CNAME                # custom domain for GitHub Pages
-├── robots.txt            # crawler rules + sitemap reference
-└── sitemap.xml           # sitemap for search engines
+├── index.html                 # home: hero, work, pricing summary, process, FAQ, contact form
+├── pittsburgh-web-design/     # local landing page
+├── pricing/                   # full price list and timelines
+├── website-care-hosting/      # hosting prices and terms
+├── work/                      # portfolio, plus one folder per case study
+├── about/
+├── thanks/                    # shown after the form is sent (noindex)
+├── 404.html
+├── styles.css                 # all styling
+├── fonts/                     # self-hosted Archivo, with its license
+├── media/                     # logo (mark.svg), bridge artwork, icons, share image, headshot; work/ has project screenshots
+├── tests/                     # website tests and a small local server
+├── .githooks/pre-push         # runs the tests before every push
+├── .github/workflows/test.yml # runs the same tests on GitHub
+├── CNAME                      # custom domain for GitHub Pages
+├── robots.txt
+└── sitemap.xml
 ```
 
 ## Tech
 
 - Plain HTML5 + CSS3, no JavaScript
-- Google Fonts: IBM Plex Mono and Inter
-- Open Graph, Twitter Card, and JSON-LD (`ProfessionalService`) structured data for SEO/social previews
+- Contact form sends through [Web3Forms](https://web3forms.com); its access key is public by design
+- Open Graph, Twitter Card and JSON-LD structured data
 - Hosted on GitHub Pages with a custom domain via `CNAME`
 
 ## Local development
 
-No build tools required. Clone the repo and open `index.html` directly in a browser, or serve it locally:
+Links start at the site root, so serve the folder instead of opening the files directly. With [Node.js](https://nodejs.org) 24 or newer:
 
 ```bash
-python3 -m http.server 8000
+npm install     # once; also turns on the test before each push
+npm start       # preview at http://127.0.0.1:8000
+npm test        # run every test
 ```
 
-Then visit `http://localhost:8000`.
+## Tests
+
+`npm test` checks HTML, spelling and the site itself in a real browser, at computer and phone sizes:
+
+- every page loads, fits the screen and has working images, links and navigation
+- accessibility (WCAG 2.1 A and AA, the parts a tool can check)
+- the quote form sends the right details and rejects bad ones (the request is caught, so no email is sent)
+- titles, descriptions, canonical links, structured data and the sitemap
+- the header and footer match on every page, prices agree, and headings use title case
+
+They run before each push from this computer, and a failure stops the push. They run again on GitHub, which emails the owner if something fails. New words the spell-checker doesn't know go in `cspell.json`.
 
 ## Deployment
 
@@ -40,11 +62,12 @@ Pushing to the default branch deploys automatically via GitHub Pages. The `CNAME
 
 ## Updating content
 
-- **Site copy / sections**: edit `index.html` directly (hero text, work samples, pricing tiers, process steps, contact info).
-- **Styling**: `styles.css`.
+- **Header and footer** are repeated in every HTML file. Change them in all of them; a test fails if one is missed.
+- **Prices** appear on the home page (cards, form budget list, FAQ and JSON-LD), `pricing/` and `website-care-hosting/`. Keep them in step.
+- **Screenshots**: two WebP sizes per project in `media/work/`, 1200x750 and 640x400.
 - **Social preview image**: replace `media/og-image.png` (1200×630).
-- **Favicons**: replace files in `media/`.
-- **SEO metadata**: update the `<meta>` tags and JSON-LD block in `index.html`'s `<head>`, and bump `<lastmod>` in `sitemap.xml` when content changes meaningfully.
+- **New page**: copy an existing one, change the title, description, canonical, `og:` tags and breadcrumb, then add it to `sitemap.xml`.
+- Update `<lastmod>` in `sitemap.xml` when a page changes meaningfully.
 
 ## Contact
 

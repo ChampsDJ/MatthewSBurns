@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs the site tests before every push. A failed test stops the push.
+exec npm test
