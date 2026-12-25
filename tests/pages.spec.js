@@ -35,3 +35,16 @@ for (const path of [...allPages, '/404.html']) {
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
   });
 }
+
+test('page introductions do not run into the bridge artwork', async ({ page }) => {
+  for (const path of [...allPages, '/404.html']) {
+    await page.goto(path);
+    const gap = await page.evaluate(() => {
+      const band = document.querySelector('.hero-band, .band');
+      if (!band || getComputedStyle(band).backgroundImage === 'none') return null;
+      const text = [...band.querySelectorAll('h1, p, .btn')].map((e) => e.getBoundingClientRect().bottom);
+      return band.getBoundingClientRect().bottom - Math.max(...text);
+    });
+    if (gap !== null) expect(gap, path).toBeGreaterThanOrEqual(140);
+  }
+});

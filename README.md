@@ -55,7 +55,7 @@ npm test        # run every test
 - titles, descriptions, canonical links, structured data and the sitemap
 - the header and footer match on every page, prices agree, and headings use title case
 
-They run before each push from this computer, and a failure stops the push. They run again on GitHub, which emails the owner if something fails. New words the spell-checker doesn't know go in `cspell.json`.
+They run before each push from this computer, and a failure stops the push. Uncommitted changes stop it too, so the tests always check what is going live. They run again on GitHub, which emails the owner if something fails. New words the spell-checker doesn't know go in `cspell.json`.
 
 ## Deployment
 

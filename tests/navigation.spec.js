@@ -38,7 +38,7 @@ test('FAQ answers open', async ({ page }) => {
   await expect(page.getByText('your domain is registered in your name')).toBeVisible();
 });
 
-test('phone menu closes after tapping Get a Quote, tapping outside or pressing Escape', async ({ page, isMobile }) => {
+test('phone menu closes after tapping Get a Quote, tapping outside, pressing Escape or tabbing away', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'the menu only shows on small screens');
   await page.goto('/');
   const menu = page.locator('details.menu');
@@ -60,4 +60,20 @@ test('phone menu closes after tapping Get a Quote, tapping outside or pressing E
   await open();
   await page.keyboard.press('Escape');
   await expect(menu).not.toHaveAttribute('open');
+
+  await open();
+  await menu.getByRole('link', { name: 'Get a Quote' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(menu).not.toHaveAttribute('open');
+});
+
+test('the whole menu can be reached on a phone held sideways', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'the menu only shows on small screens');
+  await page.setViewportSize({ width: 740, height: 360 });
+  await page.goto('/pricing/');
+  await page.locator('.menu summary').tap();
+  const nav = page.getByRole('navigation', { name: 'Mobile' });
+  expect(await nav.evaluate((e) => e.getBoundingClientRect().bottom)).toBeLessThanOrEqual(360);
+  await nav.getByRole('link', { name: 'Get a Quote' }).tap();
+  await expect(page).toHaveURL('/#contact');
 });
