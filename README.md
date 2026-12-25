@@ -2,7 +2,7 @@
 
 Source for [matthewsburns.com](https://matthewsburns.com) — the portfolio and pricing site for Matthew Burns, a web developer based in Pittsburgh, PA, building custom websites for local businesses.
 
-A static site: no build step, no framework and no JavaScript. Node is only needed to run the tests.
+A static site: no build step and no framework. The only JavaScript closes the phone menu. Node is only needed to run the tests.
 
 ## Contents
 
@@ -17,6 +17,7 @@ A static site: no build step, no framework and no JavaScript. Node is only neede
 ├── thanks/                    # shown after the form is sent (noindex)
 ├── 404.html
 ├── styles.css                 # all styling
+├── menu.js                    # closes the phone menu
 ├── fonts/                     # self-hosted Archivo, with its license
 ├── media/                     # logo (mark.svg), bridge artwork, icons, share image, headshot; work/ has project screenshots
 ├── tests/                     # website tests and a small local server
@@ -29,7 +30,7 @@ A static site: no build step, no framework and no JavaScript. Node is only neede
 
 ## Tech
 
-- Plain HTML5 + CSS3, no JavaScript
+- Plain HTML5 + CSS3, plus a few lines of JavaScript for the phone menu (`menu.js`)
 - Contact form sends through [Web3Forms](https://web3forms.com); its access key is public by design
 - Open Graph, Twitter Card and JSON-LD structured data
 - Hosted on GitHub Pages with a custom domain via `CNAME`

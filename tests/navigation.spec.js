@@ -37,3 +37,27 @@ test('FAQ answers open', async ({ page }) => {
   await page.getByText('Do I Own the Website?').click();
   await expect(page.getByText('your domain is registered in your name')).toBeVisible();
 });
+
+test('phone menu closes after tapping Get a Quote, tapping outside or pressing Escape', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'the menu only shows on small screens');
+  await page.goto('/');
+  const menu = page.locator('details.menu');
+  const open = async () => {
+    await menu.locator('summary').tap();
+    await expect(menu).toHaveAttribute('open', '');
+  };
+
+  await open();
+  await menu.getByRole('link', { name: 'Get a Quote' }).tap();
+  await expect(menu).not.toHaveAttribute('open');
+  await expect(page).toHaveURL('/#contact');
+  await expect(page.getByLabel('Your Name')).toBeInViewport();
+
+  await open();
+  await page.touchscreen.tap(200, 780);
+  await expect(menu).not.toHaveAttribute('open');
+
+  await open();
+  await page.keyboard.press('Escape');
+  await expect(menu).not.toHaveAttribute('open');
+});
