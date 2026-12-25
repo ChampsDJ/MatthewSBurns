@@ -163,7 +163,7 @@ form .fine { margin: 12px 0 0; }
 /* FOOTER */
 .foot { background: var(--ink); color: #D6D3C8; }
 .foot .skyline { height: 170px; background: url('/media/bridge-dark.svg') repeat-x center bottom; }
-.foot .cols { display: grid; grid-template-columns: 1.4fr 0.7fr 1fr 1.35fr; gap: 40px; padding-top: 56px; padding-bottom: 56px; }
+.foot .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.35fr; gap: 40px; padding-top: 56px; padding-bottom: 56px; }
 .foot h2 { font-size: 17px; letter-spacing: 0; color: var(--gold); margin: 0 0 14px; }
 .foot p { margin: 20px 0 0; max-width: 32ch; }
 .foot ul { list-style: none; margin: 0; padding: 0; }
@@ -171,7 +171,6 @@ form .fine { margin: 12px 0 0; }
 .foot li a:hover { color: var(--gold); text-decoration: underline; }
 .foot .phone { font-size: 24px; font-weight: 800; font-stretch: 108%; letter-spacing: -0.01em; }
 .foot .mail { font-size: 16px; overflow-wrap: anywhere; }
-.foot .btn { margin-top: 16px; }
 .foot .legal { border-top: 1px solid #3B3930; font-size: 15px; }
 .foot .legal .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-top: 20px; padding-bottom: 24px; }
 .hero-band:has(.short) { background-image: none; }
@@ -211,7 +210,9 @@ form .fine { margin: 12px 0 0; }
   .proj .pic.full { padding: 0; }
   .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .facts dd { margin-bottom: 14px; }
-  .foot .cols { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .foot .skyline { height: 96px; background-size: auto 88px; }
+  .foot .cols { grid-template-columns: 1fr 1fr; gap: 34px 20px; padding-top: 40px; padding-bottom: 40px; }
+  .foot .cols > div { grid-column: 1 / -1; }
 }
 @media (max-width: 350px) { .logo { font-size: 17px; } .logo small { font-size: 10.5px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
