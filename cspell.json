@@ -1,6 +1,6 @@
 {
   "version": "0.2",
   "language": "en-US",
-  "words": ["Angelfire", "Archivo", "champsdj", "champsentertainment", "Eleventy", "edcdiscordmusicnight", "headshot", "kandicut", "KandiCUT", "lastmod", "matthewsburns", "Supabase", "WCAG", "webdev", "botcheck", "burnshvac", "HVAC", "Squarespace", "ductwork"],
+  "words": ["Angelfire", "Archivo", "champsdj", "champsentertainment", "Eleventy", "edcdiscordmusicnight", "headshot", "kandicut", "KandiCUT", "lastmod", "matthewsburns", "Supabase", "WCAG", "webdev", "botcheck", "burnshvac", "HVAC", "Squarespace", "ductwork", "tracklists"],
   "ignoreRegExpList": ["/value=\"[0-9a-f-]{36}\"/g"]
 }
