@@ -247,12 +247,11 @@
           <p class="big"><a href="tel:+14122193134">412-219-3134</a></p>
           <p><a href="mailto:webdev@champsentertainment.com">webdev@champsentertainment.com</a></p>
         </div>
-        <form action="https://api.web3forms.com/submit" method="POST">
-          <!-- Web3Forms access keys are public by design: this one only sends to the inbox it was created for. -->
-          <input type="hidden" name="access_key" value="e4de4e9e-3a93-459b-b4fa-9e4bb80fd93c">
+        <form id="quote-form" method="POST">
+          <!-- form.js adds the address and access key when the form is sent, so bots can't copy them from this page. -->
+          <noscript><p class="full">This form needs JavaScript. Please call or text <a href="tel:+14122193134">412-219-3134</a> or email <a href="mailto:webdev@champsentertainment.com">webdev@champsentertainment.com</a>.</p></noscript>
           <input type="hidden" name="subject" value="New website inquiry from matthewsburns.com">
           <input type="hidden" name="from_name" value="matthewsburns.com">
-          <input type="hidden" name="redirect" value="https://matthewsburns.com/thanks/">
           <input class="trap" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
           <div><label for="name">Your Name</label><input id="name" type="text" name="name" autocomplete="name" required></div>
           <div><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" required></div>
@@ -262,8 +261,9 @@
           <div><label for="budget">Budget</label><select id="budget" name="budget"><option>Not sure yet</option><option>$900–$1,300</option><option>$2,000–$2,800</option><option>$3,800–$5,500</option><option>More than $5,500</option></select></div>
           <div class="full"><label for="launch">When Do You Want to Launch? <span>(Optional)</span></label><input id="launch" type="text" name="launch_date"></div>
           <div class="full"><label for="message">What Should the Website Do for You?</label><textarea id="message" name="message" required></textarea></div>
-          <div class="full"><button class="btn" type="submit">Send My Request</button><p class="fine">I only use your details to reply to you.</p></div>
+          <div class="full"><button class="btn" type="submit">Send My Request</button><p class="fine">I only use your details to reply to you.</p><p id="form-status" class="error" role="alert"></p></div>
         </form>
+        <script src="/form.js" defer></script>
       </div>
     </section>
   </main>

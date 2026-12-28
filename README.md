@@ -2,7 +2,7 @@
 
 Source for [matthewsburns.com](https://matthewsburns.com) — the portfolio and pricing site for Matthew Burns, a web developer based in Pittsburgh, PA, building custom websites for local businesses.
 
-A static site: no build step and no framework. The only JavaScript closes the phone menu. Node is only needed to run the tests.
+A static site: no build step and no framework. The only JavaScript closes the phone menu and sends the contact form. Node is only needed to run the tests.
 
 ## Contents
 
@@ -18,6 +18,7 @@ A static site: no build step and no framework. The only JavaScript closes the ph
 ├── 404.html
 ├── styles.css                 # all styling
 ├── menu.js                    # closes the phone menu
+├── form.js                    # sends the contact form
 ├── fonts/                     # self-hosted Archivo, with its license
 ├── media/                     # logo (mark.svg), bridge artwork, icons, share image, headshot; work/ has project screenshots
 ├── tests/                     # website tests and a small local server
@@ -30,8 +31,8 @@ A static site: no build step and no framework. The only JavaScript closes the ph
 
 ## Tech
 
-- Plain HTML5 + CSS3, plus a few lines of JavaScript for the phone menu (`menu.js`)
-- Contact form sends through [Web3Forms](https://web3forms.com); its access key is public by design
+- Plain HTML5 + CSS3, plus a few lines of JavaScript for the phone menu (`menu.js`) and contact form (`form.js`)
+- Contact form sends through [Web3Forms](https://web3forms.com); `form.js` adds the access key when the form is sent, so simple bots can't copy it from the page. The key is public by design and only sends to one inbox
 - Open Graph, Twitter Card and JSON-LD structured data
 - Hosted on GitHub Pages with a custom domain via `CNAME`
 
@@ -51,7 +52,7 @@ npm test        # run every test
 
 - every page loads, fits the screen and has working images, links and navigation
 - accessibility (WCAG 2.1 A and AA, the parts a tool can check)
-- the quote form sends the right details and rejects bad ones (the request is caught, so no email is sent)
+- the quote form sends the right details, rejects bad ones, reports a failed send and keeps the access key out of the page (the request is caught, so no email is sent)
 - titles, descriptions, canonical links, structured data and the sitemap
 - the header and footer match on every page, prices agree, and headings use title case
 
