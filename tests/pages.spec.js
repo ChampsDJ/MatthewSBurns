@@ -6,8 +6,10 @@ for (const path of [...allPages, '/404.html']) {
   test(`${path} loads cleanly and fits the screen`, async ({ page }) => {
     const problems = [];
     page.on('pageerror', (e) => problems.push(e.message));
+    page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
     page.on('response', (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
-    page.on('requestfailed', (r) => problems.push(`failed ${r.url()}`));
+    // Resizing the window cancels image downloads that are no longer the right size. That is not a failure.
+    page.on('requestfailed', (r) => r.failure().errorText !== 'net::ERR_ABORTED' && problems.push(`failed ${r.url()}`));
 
     await page.goto(path);
     await expect(page.locator('h1')).toHaveCount(1);

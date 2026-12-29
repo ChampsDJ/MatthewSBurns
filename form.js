@@ -19,7 +19,7 @@ form.addEventListener('submit', async (e) => {
   try {
     const data = new FormData(form);
     data.append('access_key', accessKey);
-    const response = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+    const response = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: AbortSignal.timeout(20000) });
     const result = await response.json();
     if (!response.ok || !result.success) throw new Error(result.message);
     location.href = '/thanks/';

@@ -22,8 +22,8 @@ A static site: no build step and no framework. The only JavaScript closes the ph
 ├── fonts/                     # self-hosted Archivo, with its license
 ├── media/                     # logo (mark.svg), bridge artwork, icons, share image, headshot; work/ has project screenshots
 ├── tests/                     # website tests and a small local server
-├── .githooks/pre-push         # runs the tests before every push
-├── .github/workflows/test.yml # runs the same tests on GitHub
+├── .githooks/                 # checks for keys before each commit, runs the tests before every push
+├── .github/workflows/         # runs the tests on GitHub, and checks the live site every day
 ├── CNAME                      # custom domain for GitHub Pages
 ├── robots.txt
 └── sitemap.xml
@@ -44,6 +44,7 @@ Links start at the site root, so serve the folder instead of opening the files d
 npm install     # once; also turns on the test before each push
 npm start       # preview at http://127.0.0.1:8000
 npm test        # run every test
+npm run test:live   # compare the live site with the last commit
 ```
 
 ## Tests
@@ -52,11 +53,23 @@ npm test        # run every test
 
 - every page loads, fits the screen and has working images, links and navigation
 - accessibility (WCAG 2.1 A and AA, the parts a tool can check)
-- the quote form sends the right details, rejects bad ones, reports a failed send and keeps the access key out of the page (the request is caught, so no email is sent)
+- the quote form sends the right details, rejects bad ones, reports a failed send, sends once on a double click and never runs typed code (the request is caught, so no email is sent)
+- every link and question works when clicked, on computer and phone
+- security: see below
 - titles, descriptions, canonical links, structured data and the sitemap
 - the header and footer match on every page, prices agree, and headings use title case
 
 They run before each push from this computer, and a failure stops the push. Uncommitted changes stop it too, so the tests always check what is going live. They run again on GitHub, which emails the owner if something fails. New words the spell-checker doesn't know go in `cspell.json`.
+
+## Security
+
+- **Keys and passwords**: `tests/secrets.js` looks for them, whole or split into pieces, before each commit, before each push (including the whole Git history) and on GitHub. The one allowed key is the Web3Forms key, in pieces, in `form.js`.
+- **Content security policy**: a tag at the top of every page lets the browser run only this site's own scripts and send form data only to Web3Forms. To add anything from another site, change the policy on the page and in `tests/security.spec.js`.
+- **Page code**: tests fail if a page gains an unknown script, inline code, a frame, hidden characters or a link to a site not on the list in `tests/security.spec.js`.
+- **Live site**: `.github/workflows/live.yml` runs after each publish and every morning. It checks that every live file matches this repo, and that the domain, redirects and HTTPS certificate are right. It also checks the test tools for known security holes. GitHub pauses daily checks after 60 days without a commit and emails first.
+- **GitHub Actions** are pinned to exact versions and have read-only access.
+
+If a key is ever exposed, replace it with a new one. Removing it from the page is not enough, because it stays in the Git history.
 
 ## Deployment
 

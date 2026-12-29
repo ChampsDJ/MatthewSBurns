@@ -5,8 +5,10 @@
   "description": "Tests for matthewsburns.com. The site itself has no build step.",
   "scripts": {
     "start": "node tests/server.js",
-    "test": "npm run test:html && npm run test:spelling && npm run test:site",
+    "test": "npm run test:secrets && npm run test:html && npm run test:spelling && npm run test:site",
     "test:site": "playwright test",
+    "test:secrets": "node tests/secrets.js && node tests/secrets.js --history",
+    "test:live": "node tests/live.js",
     "test:html": "html-validate \"*.html\" \"*/index.html\" \"work/*/index.html\"",
     "test:spelling": "cspell --no-progress --no-summary \"*.html\" \"*/index.html\" \"work/*/index.html\" README.md",
     "prepare": "git config core.hooksPath .githooks || exit 0"

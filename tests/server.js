@@ -9,9 +9,9 @@ const port = Number(process.argv[2]) || 8000;
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
 
 createServer(async (req, res) => {
-  let file = normalize(join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
-  if (file.endsWith(sep)) file += 'index.html';
   try {
+    let file = normalize(join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
+    if (file.endsWith(sep)) file += 'index.html';
     if (!file.startsWith(root)) throw new Error('outside the site');
     const body = await readFile(file);
     res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' }).end(body);

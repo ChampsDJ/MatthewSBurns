@@ -10,10 +10,10 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
-  use: { baseURL: 'http://127.0.0.1:4173', trace: 'retain-on-failure' },
+  use: { baseURL: 'http://127.0.0.1:4173', trace: 'on-first-retry', actionTimeout: 10_000 },
   webServer: { command: 'node tests/server.js 4173', url: 'http://127.0.0.1:4173', reuseExistingServer: false },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], channel } },
-    { name: 'phone', use: { ...devices['Pixel 7'], channel }, testMatch: /(pages|navigation|form)\.spec\.js/ },
+    { name: 'phone', use: { ...devices['Pixel 7'], channel }, testMatch: /(pages|navigation|form|clicks)\.spec\.js/ },
   ],
 });
